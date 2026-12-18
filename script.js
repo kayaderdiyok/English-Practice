@@ -126,6 +126,29 @@ reviewButton.addEventListener("click", () => {
   showWord();
 });
 
+speakButton.addEventListener("click", () => {
+  if (!("webkitSpeechRecognition" in window)) {
+    window.alert("Speech recognition is not available in this browser.");
+    return;
+  }
+
+  const recognition = new webkitSpeechRecognition();
+  recognition.lang = "en-US";
+  recognition.continuous = false;
+  recognition.interimResults = false;
+
+  recognition.start();
+
+  recognition.onresult = (event) => {
+    const transcript = event.results[0][0].transcript;
+    speechResultElement.textContent = transcript;
+  };
+
+  recognition.onerror = (event) => {
+    console.error("Speech recognition error:", event.error);
+  };
+});
+
 nextButton.addEventListener("click", () => {
   const previousWord = shuffledWords[currentIndex];
   currentIndex += 1;
