@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Little English Practice</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="practice">
+      <p class="eyebrow">A little practice, every day</p>
+      <h1>English word of the moment</h1>
+
+      <section class="word-card" aria-labelledby="word">
+        <p class="prompt">How do you say this word?</p>
+        <p class="word" id="word" aria-live="polite"></p>
+        <p class="meaning" id="meaning" hidden></p>
+
+        <div class="actions">
+          <button class="button button-secondary" id="listen" type="button">
+            Hear the word
+          </button>
+          <button class="button button-secondary" id="reveal" type="button">
+            Show meaning
+          </button>
+          <button class="button button-secondary" id="mark" type="button">
+            Mark to practise again
+          </button>
+          <button class="button button-secondary" id="review" type="button" disabled>
+            Review marked words (0)
+          </button>
+          <button class="button button-primary" id="next" type="button">
+            Next word
+          </button>
+        </div>
+      </section>
+      <p class="note" aria-live="polite">
+        Tip: try saying the word out loud before revealing its meaning.
+        Marked words are saved in this browser.
+      </p>
+    </main>
+  </body>
+</html>
