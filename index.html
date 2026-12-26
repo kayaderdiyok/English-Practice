@@ -9,42 +9,55 @@
   </head>
   <body>
     <main class="practice">
-      <p class="eyebrow">A little practice, every day</p>
-      <h1>English word of the day</h1>
+      <header class="page-heading">
+        <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>A little practice, every day</p>
+        <h1>English word <span>of the day</span></h1>
+      </header>
 
       <section class="word-card" aria-labelledby="word">
-        <p class="prompt">How do you say this word?</p>
-        <p class="word" id="word" aria-live="polite"></p>
-        <p class="meaning" id="meaning" hidden></p>
-        
-        <p class="note" id="speech-result" aria-live="polite"> 
-          Press "Try saying it" and say the displayed word.
+        <div class="card-topline">
+          <p class="prompt">TODAY'S WORD</p>
+          <span class="prompt-detail">Read it · Say it · Remember it</span>
+        </div>
+        <div class="word-content">
+          <p class="word" id="word" aria-live="polite"></p>
+          <p class="meaning" id="meaning" hidden></p>
+        </div>
+
+        <p class="speech-result" id="speech-result" aria-live="polite">
+          Press “Try saying it” and say the displayed word.
         </p>
 
         <div class="actions">
-          <button class="button button-secondary" id="listen" type="button">
-            Hear the word
-          </button>
-          <button class="button button-secondary" id="speak" type="button">
-            Try saying it
-          </button>
-          <button class="button button-secondary" id="reveal" type="button">
-            Show meaning
-          </button>
-          <button class="button button-secondary" id="mark" type="button">
-            Mark to practise again
-          </button>
-          <button class="button button-secondary" id="review" type="button" disabled>
-            Review marked words (0)
-          </button>
-          <button class="button button-primary" id="next" type="button">
-            Next word
+          <div class="practice-actions" aria-label="Pronunciation practice">
+            <button class="button button-listen" id="listen" type="button">
+              <span aria-hidden="true">↗</span> Hear it
+            </button>
+            <button class="button button-primary" id="speak" type="button">
+              Try saying it <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+
+          <div class="study-actions" aria-label="Word tools">
+            <button class="button button-text" id="reveal" type="button">
+              Show meaning
+            </button>
+            <button class="button button-tool" id="mark" type="button">
+              Mark to practise again
+            </button>
+            <button class="button button-tool" id="review" type="button" disabled>
+              Review marked words (0)
+            </button>
+          </div>
+
+          <button class="button button-next" id="next" type="button">
+            Next word <span aria-hidden="true">→</span>
           </button>
         </div>
       </section>
-      <p class="note" aria-live="polite">
+      <p class="page-note" aria-live="polite">
         Tip: try saying the word out loud before revealing its meaning.
-        Marked words are saved in this browser.
+        <span>Marked words are saved in this browser.</span>
       </p>
     </main>
   </body>
