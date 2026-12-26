@@ -43,6 +43,22 @@ function shuffleWords(wordList) {
   return shuffled;
 }
 
+function clearSpeechFeedback(message) {
+  speechResultElement.classList.remove(
+    "speech-result--correct",
+    "speech-result--wrong",
+  );
+  document.body.classList.remove("feedback-correct", "feedback-wrong");
+  speechResultElement.textContent = message;
+}
+
+function showSpeechFeedback(isCorrect) {
+  const state = isCorrect ? "correct" : "wrong";
+  clearSpeechFeedback(isCorrect ? "Correct!" : "Wrong, try again.");
+  speechResultElement.classList.add(`speech-result--${state}`);
+  document.body.classList.add(`feedback-${state}`);
+}
+
 let shuffledWords = shuffleWords(words);
 let currentIndex = 0;
 let reviewingMarkedWords = false;
@@ -52,8 +68,7 @@ function showWord() {
   meaningElement.textContent = shuffledWords[currentIndex].meaning;
   meaningElement.hidden = true;
   revealButton.textContent = "Show meaning";
-  speechResultElement.textContent =
-    'Press "Try saying it" and say the displayed word.';
+  clearSpeechFeedback('Press "Try saying it" and say the displayed word.');
 
   const isMarked = reviewWords.has(shuffledWords[currentIndex].english);
   markButton.textContent = isMarked
@@ -135,8 +150,9 @@ const SpeechRecognition =
 
 speakButton.addEventListener("click", () => {
   if (!SpeechRecognition) {
-    speechResultElement.textContent =
-      "Speech recognition is not available in this browser.";
+    clearSpeechFeedback(
+      "Speech recognition is not available in this browser.",
+    );
     return;
   }
 
@@ -146,7 +162,7 @@ speakButton.addEventListener("click", () => {
   recognition.lang = "en-US";
   recognition.continuous = false;
   recognition.interimResults = false;
-  speechResultElement.textContent = "Listening... say the displayed word.";
+  clearSpeechFeedback("Listening... say the displayed word.");
   speakButton.disabled = true;
 
   recognition.addEventListener("result", (event) => {
@@ -154,15 +170,13 @@ speakButton.addEventListener("click", () => {
     const clean = (text) =>
       text.toLowerCase().replace(/[.,!?]/g, "").trim();
 
-    speechResultElement.textContent =
-      clean(transcript) === clean(target)
-        ? `The browser heard "${transcript}", matching "${target}".`
-        : `The browser heard "${transcript}". The target was "${target}".`;
+    showSpeechFeedback(clean(transcript) === clean(target));
   });
 
   recognition.addEventListener("error", (event) => {
-    speechResultElement.textContent =
-      `Recognition error: ${event.error}. Check microphone permission and try again.`;
+    clearSpeechFeedback(
+      `Recognition error: ${event.error}. Check microphone permission and try again.`,
+    );
     speakButton.disabled = false;
   });
 
@@ -174,8 +188,9 @@ speakButton.addEventListener("click", () => {
     recognition.start();
   } catch (error) {
     speakButton.disabled = false;
-    speechResultElement.textContent =
-      "Could not start speech recognition. Check microphone permission and try again.";
+    clearSpeechFeedback(
+      "Could not start speech recognition. Check microphone permission and try again.",
+    );
     console.error("Could not start speech recognition:", error);
   }
 });
